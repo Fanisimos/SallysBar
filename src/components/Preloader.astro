@@ -1,0 +1,19 @@
+<div class="preloader" id="preloader">
+  <div class="cocktail-glass">
+    <div class="glass-body">
+      <div class="bubble bubble-1"></div>
+      <div class="bubble bubble-2"></div>
+    </div>
+    <div class="glass-stem"></div>
+    <div class="glass-base"></div>
+  </div>
+  <span class="font-display text-lg text-accent tracking-wider">Sally's Bar</span>
+</div>
+
+<script>
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => preloader?.classList.add('hidden'), 800);
+  });
+  setTimeout(() => preloader?.classList.add('hidden'), 3000);
+</script>

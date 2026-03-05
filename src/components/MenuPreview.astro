@@ -1,0 +1,37 @@
+---
+const cocktails = [
+  { name: "Skala's Passion", desc: "Ανανάς, κανέλα, πουρές φρούτου του πάθους, λάιμ", price: "€9", accent: "#e8a87c", strength: "Medium", taste: "Τροπικό, Γλυκό" },
+  { name: "Mandola Tai", desc: "Blend ρούμι, εσπεριδοειδή, αμύγδαλο", price: "€9", accent: "#d4a574", strength: "Strong", taste: "Εσπεριδοειδές" },
+  { name: "Mojito", desc: "Ρούμι, λάιμ, μέντα, ζάχαρη, σόδα", price: "€8", accent: "#98d4a6", strength: "Medium", taste: "Δροσερό, Μέντα" },
+  { name: "Margarita", desc: "Τεκίλα, λάιμ, triple sec", price: "€8", accent: "#f0c987", strength: "Strong", taste: "Ξινό, Αλμυρό" },
+];
+---
+
+<section class="py-24" id="menu-preview">
+  <div class="max-w-container mx-auto px-6">
+    <div class="text-center mb-16" data-animate>
+      <span class="inline-block font-body text-xs font-semibold uppercase tracking-[3px] text-accent mb-3">Taste</span>
+      <h2 class="font-display text-[clamp(2rem,5vw,3rem)] font-bold mb-3">Signature Cocktails</h2>
+      <p class="text-text-secondary text-lg">Χειροποίητα κοκτέιλ που αφηγούνται μια ιστορία</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12" data-animate-stagger>
+      {cocktails.map(c => (
+        <a href="/menu" class="group text-center p-10 rounded-card bg-bg-card border border-white/5 hover:bg-bg-card-hover hover:border-accent/20 hover:-translate-y-1.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] transition-all duration-400 cursor-pointer block">
+          <div class="relative w-24 h-24 mx-auto mb-6">
+            <div class="w-full h-full rounded-full opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-400" style={`background: radial-gradient(circle at 30% 30%, ${c.accent}, rgba(212, 165, 116, 0.2));`}></div>
+            <span class="absolute -bottom-2 -right-2 bg-gradient-accent text-bg-dark font-semibold text-xs px-3.5 py-1.5 rounded-full">{c.price}</span>
+          </div>
+          <h4 class="font-display text-lg mb-2 group-hover:text-accent transition-colors">{c.name}</h4>
+          <p class="text-text-secondary text-sm leading-relaxed mb-3">{c.desc}</p>
+          <div class="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="px-2.5 py-0.5 rounded-full text-[0.6rem] font-medium bg-white/[0.06] text-text-secondary">{c.strength}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[0.6rem] font-medium bg-accent/10 text-accent">{c.taste}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="text-center" data-animate>
+      <a href="/menu" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-accent text-bg-dark text-sm font-medium hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(212,165,116,0.3)] transition-all">Πλήρες Μενού &rarr;</a>
+    </div>
+  </div>
+</section>

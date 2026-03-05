@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  desc: string;
+  price: string;
+}
+
+const { name, desc, price } = Astro.props;
+---
+
+<div class="flex justify-between items-start p-7 rounded-card bg-bg-card border border-white/5 hover:bg-bg-card-hover hover:border-accent/15 hover:-translate-y-0.5 transition-all duration-400 gap-4">
+  <div class="flex-1">
+    <div class="font-display text-lg font-bold mb-1.5">{name}</div>
+    <div class="text-sm text-text-secondary leading-relaxed">{desc}</div>
+  </div>
+  <div class="font-display text-xl font-bold text-accent whitespace-nowrap">{price}</div>
+</div>

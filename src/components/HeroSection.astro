@@ -1,0 +1,54 @@
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="home">
+  <!-- Background -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 30% 50%, rgba(212, 165, 116, 0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(100, 60, 180, 0.06) 0%, transparent 50%), #0a0a0f;">
+    <div class="absolute inset-0" style="background: radial-gradient(circle at center, transparent 30%, #0a0a0f 70%);"></div>
+    <div id="particles" class="absolute inset-0 overflow-hidden"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-6">
+    <p class="hero-animate text-xs font-medium uppercase tracking-[4px] text-accent mb-6">Σκάλα, Κεφαλονιά</p>
+    <h1 class="font-display mb-5">
+      <span class="hero-animate block text-[clamp(3.5rem,12vw,8rem)] font-bold leading-none">Sally's</span>
+      <span class="hero-animate block text-[clamp(3.5rem,12vw,8rem)] font-bold leading-none text-gradient">Bar</span>
+    </h1>
+    <p class="hero-animate text-lg text-text-secondary tracking-[3px] mb-10">Κοκτέιλ &bull; Lounge &bull; Βραδινή Έξοδος</p>
+    <div class="hero-animate flex gap-4 justify-center flex-wrap mb-10">
+      <a href="/menu" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-accent text-bg-dark text-sm font-medium tracking-wide hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(212,165,116,0.3)] transition-all">Δες το Μενού</a>
+      <a href="#about" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 text-text-primary text-sm font-medium hover:bg-white/5 hover:border-accent hover:text-accent transition-all">Ανακάλυψε</a>
+    </div>
+    <div class="hero-animate inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 border border-white/[0.08] text-sm">
+      <span class="text-accent tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+      <span class="text-text-secondary">4.4 στο Google</span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+    <div class="scroll-indicator w-6 h-10 border-2 border-white/20 rounded-xl relative"></div>
+  </div>
+</section>
+
+<script>
+  // Particles
+  const particleContainer = document.getElementById('particles');
+  if (particleContainer) {
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+      particleContainer.appendChild(p);
+    }
+  }
+
+  // Hero entrance animations
+  const heroElements = document.querySelectorAll('.hero-animate');
+  setTimeout(() => {
+    heroElements.forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 150);
+    });
+  }, 1000);
+</script>

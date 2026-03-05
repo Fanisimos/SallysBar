@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import MenuFilter from '../components/react/MenuFilter';
+import Footer from '../components/Footer.astro';
+import { defaultMenu, categories } from '../data/menu';
+---
+
+<BaseLayout title="Μενού — Sally's Bar | Σκάλα, Κεφαλονιά">
+  <Navbar fixed={false} />
+
+  <!-- Menu Hero -->
+  <section class="pt-36 pb-8 text-center relative" style="background: radial-gradient(ellipse at 50% 0%, rgba(212, 165, 116, 0.08) 0%, transparent 50%), #0a0a0f;">
+    <div class="max-w-container mx-auto px-6" data-animate>
+      <span class="inline-block font-body text-xs font-semibold uppercase tracking-[3px] text-accent mb-3">Taste</span>
+      <h1 class="font-display text-[clamp(2.5rem,8vw,4.5rem)] font-bold mb-3">
+        Το <span class="text-gradient">Μενού</span> μας
+      </h1>
+      <p class="text-text-secondary text-lg max-w-lg mx-auto">Χειροποίητα κοκτέιλ, premium ποτά και αγαπημένες γεύσεις</p>
+    </div>
+  </section>
+
+  <!-- Menu Content with Search & Filter -->
+  <section class="py-8 pb-32">
+    <div class="max-w-container mx-auto px-6">
+      <MenuFilter client:load items={defaultMenu} categories={categories} />
+
+      <!-- Notes -->
+      <div class="text-center pt-10 mt-16 border-t border-white/5" data-animate>
+        <p class="text-xs text-text-secondary max-w-lg mx-auto">Για αλλεργίες ή δυσανεξίες, παρακαλούμε ενημερώστε το προσωπικό μας. Οι τιμές ενδέχεται να διαφέρουν κατά τη διάρκεια ειδικών εκδηλώσεων.</p>
+        <a href="/" class="inline-flex items-center gap-2 mt-10 px-7 py-3 rounded-full bg-bg-card border border-white/[0.08] text-sm text-text-secondary hover:border-accent hover:text-accent transition-all">
+          &larr; Πίσω στην Αρχική
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
